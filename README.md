@@ -3,6 +3,10 @@
 Automation workflows for running chess events, starting with the
 Nottinghamshire Chess Association (NCA) League.
 
+## Guides
+
+- [NCA League Secretary: what to do and how](roles/nca/league-secretary.md) (first draft)
+
 ## Data
 
 Downloaded and analysed data lives in `data/`, which is git-ignored and must

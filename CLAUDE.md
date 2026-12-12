@@ -24,6 +24,13 @@ Chess Association (NCA) League.
 - Never reference specific data from `data/` in this file: no individual files,
   versions, download dates, findings or summaries. Put those in the catalogue.
 
+## Role guides
+
+- `roles/nca/league-secretary.md` describes the League Secretary's duties. Keep NCA
+  requirements (with rule or standing order references) separate from advice.
+  Use role titles and made-up clubs; never real people or identifiable incidents.
+- Recheck its rule references whenever the league rules change.
+
 ## NCA sources
 
 - Website: https://www.nottinghamshirechess.org (WordPress; plain `curl` works,
@@ -37,4 +44,15 @@ Chess Association (NCA) League.
   (`data_request_url`).
 - Results and tables: ECF League Management System,
   https://lms.englishchess.org.uk/lms/organisation/680. Cloudflare blocks
-  scripted requests (403); don't try to bypass it.
+  scripted requests to the web pages (403); don't try to bypass it. Use the JSON
+  APIs instead, which plain `curl` can reach. Keep request rates low.
+- LMS API v2 (preferred; read-only): base `/lms/lmsrest/v2`, spec at
+  `/lms/lmsrest/v2/openapi.yaml`. Needs `Authorization: Bearer lmsk_...`; users
+  create keys at `/lms/user/{uid}/api-keys`. Never commit a key. Has seasons,
+  events, teams, fixtures and board results, but no league tables.
+- LMS API v1 (no key): POST JSON `{"org": 680, "name": "<event name>"}` to
+  `/lms/lmsrest/league/{type}`, where type is `table`, `event` (fixtures), `match`
+  (match cards), `club` (name = club code), `seasons` or `seasonsWithEvents`.
+  Events are matched by exact name in active seasons; cells are display text.
+- LMS source: branch `1.0.x-dev` (not the default `master`, which is the old
+  Drupal 7 code) of https://git.drupalcode.org/sandbox/malcolmp-2152013.
