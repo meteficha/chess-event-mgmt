@@ -36,10 +36,11 @@ Chess Association (NCA) League.
 
 ## Role guides
 
-- `roles/nca/league-secretary.md` describes the League Secretary's duties. Keep NCA
-  requirements (with rule or standing order references) separate from advice.
+- `roles/nca/` holds NCA roles (`league-secretary.md`) and `roles/club/` holds club roles
+  (`team-captain.md`). Keep NCA requirements (with rule or standing order references)
+  separate from advice.
   Use role titles and made-up clubs; never real people or identifiable incidents.
-- Recheck its rule references whenever the league rules change.
+- Recheck the guides' rule references whenever the league rules change.
 
 ## NCA sources
 

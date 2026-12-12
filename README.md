@@ -6,6 +6,7 @@ Nottinghamshire Chess Association (NCA) League.
 ## Guides
 
 - [NCA League Secretary: what to do and how](roles/nca/league-secretary.md) (first draft)
+- [Team captain: what to do and how](roles/club/team-captain.md) (first draft)
 
 ## Scripts
 
