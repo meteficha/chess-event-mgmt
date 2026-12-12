@@ -58,6 +58,9 @@ A match has **5 boards in the top division and 4 in all others** (Rule B10).
 | From 1 January, new players live, work or study in Nottinghamshire or have played in the league before. Otherwise, the Records Secretary must agree | C5c |
 | Nobody is rated more than 150 points above anyone on a higher board | C6, C7 |
 
+**To see who is tied to which team**, the `nca-tied-players` skill in this repository makes
+a table for your club from the results on the LMS.
+
 **Example of the 150-point rule.** If board 1 is rated 1600, nobody below may be rated
 above 1750. Compare each player with **every** higher board, not just the next one up.
 Substitutes are checked in the same way (Rule C7).

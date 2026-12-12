@@ -34,6 +34,13 @@ Chess Association (NCA) League.
 - Credentials live in `secrets/` (git-ignored, listed in `README.md`). Never print,
   copy or commit them.
 
+## Skills
+
+- Skills live in `.claude/skills/<name>/SKILL.md`. Keep them short: put the logic in a
+  tested script in `scripts/`, and list the skill in `README.md`.
+- `nca-tied-players` (with `scripts/tied_players.py`) implements rule C4. Recheck it
+  whenever the league rules change.
+
 ## Role guides
 
 - `roles/nca/` holds NCA roles (`league-secretary.md`) and `roles/club/` holds club roles

@@ -8,12 +8,21 @@ Nottinghamshire Chess Association (NCA) League.
 - [NCA League Secretary: what to do and how](roles/nca/league-secretary.md) (first draft)
 - [Team captain: what to do and how](roles/club/team-captain.md) (first draft)
 
+## Skills
+
+Open this repository in [Claude Code](https://claude.com/claude-code) and type the
+skill's name, or just ask.
+
+- `/nca-tied-players <club>` makes a table of which players may play for which of the
+  club's teams under league rule C4. It needs an [LMS key](#secrets).
+
 ## Scripts
 
 Python 3 standard library only; nothing to install.
 
 - `scripts/lms.py` downloads a season's fixtures, results and tables from the LMS
   into `data/`. It needs an [LMS key](#secrets).
+- `scripts/tied_players.py` makes the rule C4 table for a club from those files.
 
 Run the tests with `python3 -m unittest discover tests`.
 
