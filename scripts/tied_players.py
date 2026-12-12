@@ -80,7 +80,7 @@ def collect(games, club, weeks):
             team_club, team = split_team(g[side])
             if team_club != club or (name == "Default" and not code):
                 continue
-            p = players.setdefault(code or name, {"listed": Counter(), "top": {}})
+            p = players.setdefault(code or name, {"key": code or name, "listed": Counter(), "top": {}})
             p["name"] = name
             p["rating"] = g[f"{side}_rating"] or p.get("rating", "")
             p["listed"][team] += 1
@@ -90,6 +90,20 @@ def collect(games, club, weeks):
         p["main"] = min(p["listed"], key=lambda t: (-p["listed"][t], t))
         p["tied"] = tied_to(p["top"])
     return sorted(players.values(), key=lambda p: (p["main"], -int(p["rating"] or 0), p["name"]))
+
+
+def club_fixtures(fixtures, club):
+    return [f for f in fixtures if club in (split_team(f["home"])[0], split_team(f["away"])[0])]
+
+
+def missing_results(fixtures, today):
+    """Past matches that should have a result by now, as a warning, or None."""
+    missing = [
+        f"{f['home']} v {f['away']} ({f['date']})"
+        for f in fixtures
+        if not f["score"] and not f["note"] and f["date"] < today.isoformat()
+    ]
+    return f"WARNING: no result yet, so not counted: {'; '.join(missing)}." if missing else None
 
 
 def tied_to(top):
@@ -156,24 +170,19 @@ def build(season_dir, wanted, today=None):
     fixtures, games = read(season_dir / "fixtures.tsv"), read(season_dir / "games.tsv")
     club = pick_club(fixtures, wanted)
     weeks = {m: n for n, m in enumerate(sorted({monday(f["date"]) for f in fixtures}), 1)}
-    ours = [f for f in fixtures if club in (split_team(f["home"])[0], split_team(f["away"])[0])]
+    ours = club_fixtures(fixtures, club)
     teams = sorted({n for f in ours for c, n in (split_team(f["home"]), split_team(f["away"])) if c == club})
     players = collect(games, club, weeks)
 
     downloaded = datetime.fromtimestamp((season_dir / "games.tsv").stat().st_mtime)
-    today = (today or date.today()).isoformat()
-    missing = [
-        f"{f['home']} v {f['away']} ({f['date']})"
-        for f in ours
-        if not f["score"] and not f["note"] and f["date"] < today
-    ]
+    missing = missing_results(ours, today or date.today())
     used = sorted({monday(g["date"]) for g in games})
     notes = [
         f"Results downloaded {downloaded:%Y-%m-%d %H:%M}. Only rule C4 is checked.",
         "Weeks start on: " + ", ".join(f"{weeks[m]} = {m.day} {m:%b}" for m in used) + ".",
     ]
     if missing:
-        notes.append("WARNING: no result yet, so not counted: " + "; ".join(missing) + ".")
+        notes.append(missing)
 
     title = f"{club}: players tied to teams (rule C4)"
     stem = "tied-players-" + re.sub(r"[^a-z0-9]+", "-", club.lower()).strip("-")

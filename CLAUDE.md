@@ -38,8 +38,9 @@ Chess Association (NCA) League.
 
 - Skills live in `.claude/skills/<name>/SKILL.md`. Keep them short: put the logic in a
   tested script in `scripts/`, and list the skill in `README.md`.
-- `nca-tied-players` (with `scripts/tied_players.py`) implements rule C4. Recheck it
-  whenever the league rules change.
+- Recheck these whenever the league rules change: `nca-tied-players`
+  (`scripts/tied_players.py`) implements rule C4; `nca-board-order`
+  (`scripts/board_order.py`) implements rules B10, B11, C4, C6 and C7.
 
 ## Role guides
 

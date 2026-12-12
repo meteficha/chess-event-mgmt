@@ -15,6 +15,8 @@ skill's name, or just ask.
 
 - `/nca-tied-players <club>` makes a table of which players may play for which of the
   club's teams under league rule C4. It needs an [LMS key](#secrets).
+- `/nca-board-order <team> <available players>` suggests a line-up and board order for the
+  team's next match, with up to three alternatives. It needs an [LMS key](#secrets).
 
 ## Scripts
 
@@ -23,6 +25,7 @@ Python 3 standard library only; nothing to install.
 - `scripts/lms.py` downloads a season's fixtures, results and tables from the LMS
   into `data/`. It needs an [LMS key](#secrets).
 - `scripts/tied_players.py` makes the rule C4 table for a club from those files.
+- `scripts/board_order.py` suggests board orders for a match from those files.
 
 Run the tests with `python3 -m unittest discover tests`.
 

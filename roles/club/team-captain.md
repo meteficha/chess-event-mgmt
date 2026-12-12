@@ -59,7 +59,9 @@ A match has **5 boards in the top division and 4 in all others** (Rule B10).
 | Nobody is rated more than 150 points above anyone on a higher board | C6, C7 |
 
 **To see who is tied to which team**, the `nca-tied-players` skill in this repository makes
-a table for your club from the results on the LMS.
+a table for your club from the results on the LMS. **To choose a board order**, the
+`nca-board-order` skill suggests one that follows the 150-point rule and balances each
+player's Whites and Blacks.
 
 **Example of the 150-point rule.** If board 1 is rated 1600, nobody below may be rated
 above 1750. Compare each player with **every** higher board, not just the next one up.
