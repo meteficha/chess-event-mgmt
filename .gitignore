@@ -1,2 +1,7 @@
 # Downloaded and derived data: never commit
 /data/
+
+# API keys and other credentials: never commit
+/secrets/
+
+__pycache__/
