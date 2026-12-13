@@ -40,13 +40,14 @@ Chess Association (NCA) League.
   tested script in `scripts/`, and list the skill in `README.md`.
 - Recheck these whenever the league rules change: `nca-tied-players`
   (`scripts/tied_players.py`) implements rule C4; `nca-board-order`
-  (`scripts/board_order.py`) implements rules B10, B11, C4, C6 and C7.
+  (`scripts/board_order.py`) implements rules B10, B11, C4, C6 and C7;
+  `nca-results-check` (`scripts/results_check.py`) implements rules B8, B13, B15b, C2 to C7, D2a and D3a.
 
 ## Role guides
 
-- `roles/nca/` holds NCA roles (`league-secretary.md`) and `roles/club/` holds club roles
-  (`team-captain.md`). Keep NCA requirements (with rule or standing order references)
-  separate from advice.
+- `roles/nca/` holds NCA roles (`league-secretary.md`, `records-secretary.md`) and
+  `roles/club/` holds club roles (`team-captain.md`). Keep NCA requirements (with rule or
+  standing order references) separate from advice.
   Use role titles and made-up clubs; never real people or identifiable incidents.
 - Recheck the guides' rule references whenever the league rules change.
 

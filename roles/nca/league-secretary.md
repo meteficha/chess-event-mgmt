@@ -21,7 +21,7 @@ Club names in the examples are made up.
 
 The League Secretary and Records Secretary share the day-to-day running of the
 league, under the LMC (Rule A1). The League Secretary looks after **entries,
-fixtures and disputes**. The Records Secretary looks after **results, players and
+fixtures and disputes**. The [Records Secretary](records-secretary.md) looks after **results, players and
 penalties**.
 
 | Job | Who does it |

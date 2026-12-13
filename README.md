@@ -6,6 +6,7 @@ Nottinghamshire Chess Association (NCA) League.
 ## Guides
 
 - [NCA League Secretary: what to do and how](roles/nca/league-secretary.md) (first draft)
+- [NCA Records Secretary: what to do and how](roles/nca/records-secretary.md) (first draft)
 - [Team captain: what to do and how](roles/club/team-captain.md) (first draft)
 
 ## Skills
@@ -17,6 +18,9 @@ skill's name, or just ask.
   club's teams under league rule C4. It needs an [LMS key](#secrets).
 - `/nca-board-order <team> <available players>` suggests a line-up and board order for the
   team's next match, with up to three alternatives. It needs an [LMS key](#secrets).
+- `/nca-results-check` checks the season's results for the Records Secretary: late results,
+  penalties to apply with the corrected score, and new players. It needs an
+  [LMS key](#secrets).
 
 ## Scripts
 
@@ -25,6 +29,7 @@ Python 3 standard library only; nothing to install.
 - `scripts/lms.py` downloads a season's fixtures, results and tables from the LMS
   into `data/`. It needs an [LMS key](#secrets).
 - `scripts/tied_players.py` makes the rule C4 table for a club from those files.
+- `scripts/results_check.py` finds late results and rule breaches in those files.
 - `scripts/board_order.py` suggests board orders for a match from those files.
 
 Run the tests with `python3 -m unittest discover tests`.
