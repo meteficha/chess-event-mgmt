@@ -28,7 +28,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from board_order import MAX_GAP, board_count
-from tied_players import read, split_team, tied_to
+from tied_players import read, read_league, split_team, tied_to
 
 RESULT_DAYS = 3  # Rule B13
 REARRANGE_DAYS = 14  # Rule B15b
@@ -213,11 +213,7 @@ SECTIONS = (
 def find(season_dir, days=14, previous=None, today=None):
     """Return (findings, number of matches checked, events left out)."""
     today = today or date.today()
-    season_dir = Path(season_dir)
-    fixtures, games = read(season_dir / "fixtures.tsv"), read(season_dir / "games.tsv")
-    others = sorted({f["event"] for f in fixtures if not f["event"].startswith("Division ")})
-    fixtures = [f for f in fixtures if f["event"] not in others]
-    games = [g for g in games if g["event"] not in others]
+    fixtures, games, others = read_league(season_dir)
 
     by_match, top = defaultdict(list), count_top_boards(games)
     for g in games:

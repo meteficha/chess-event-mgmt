@@ -196,6 +196,9 @@ def download(wanted=None):
     write_tsv(out / "games.tsv", GAME_COLUMNS, games)
     if tables:
         write_tsv(out / "tables.tsv", table_header, tables)
+    elif (out / "tables.tsv").exists():
+        # Not deleted, as it can't be downloaded again once the season is no longer active.
+        print("tables.tsv: not updated, kept from an earlier download")
 
 
 if __name__ == "__main__":

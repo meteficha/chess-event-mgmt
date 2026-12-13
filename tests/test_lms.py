@@ -98,6 +98,15 @@ class DownloadTest(unittest.TestCase):
         self.assertFalse([p for p in self.paths if p.startswith("league/")])
         self.assertFalse((self.out / "notts-league-2029-30/tables.tsv").exists())
 
+    def test_keeps_tables_that_cannot_be_downloaded_again(self):
+        tables = self.out / "notts-league-2029-30/tables.tsv"
+        tables.parent.mkdir()
+        tables.write_text("final tables")
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            lms.download("2029/30")
+        self.assertEqual(tables.read_text(), "final tables")
+        self.assertIn("tables.tsv: not updated", out.getvalue())
+
     def test_ambiguous_season_is_an_error(self):
         with self.assertRaisesRegex(lms.LmsError, "2 seasons match"):
             self.download("Notts")

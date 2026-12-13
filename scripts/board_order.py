@@ -17,7 +17,7 @@ Board order: nobody may be rated more than 150 points above anyone on a higher b
 (rules C6, C7). Of the orders that allows, the preferred one evens out the players' colours
 best, and then keeps closest to rating order. The away team has White on odd boards (rule
 B11), so someone who had many odd boards at home is due odd boards away. Colours are
-counted over this season's games for all of the club's teams, without defaults.
+counted over this season's league games for all of the club's teams, without defaults.
 
 Up to three alternatives follow. All obey the same rules.
 """
@@ -36,7 +36,7 @@ from tied_players import (
     missing_results,
     monday,
     pick_club,
-    read,
+    read_league,
     split_team,
     tied_to,
 )
@@ -181,7 +181,7 @@ def describe(order, boards, at_home, team):
 
 def build(season_dir, team_name, requests, wanted=None, today=None):
     today = today or date.today()
-    fixtures, games = read(Path(season_dir) / "fixtures.tsv"), read(Path(season_dir) / "games.tsv")
+    fixtures, games, _ = read_league(season_dir)
     club_part, _, number = team_name.strip().rpartition(" ")
     if not club_part or not number.isdigit():
         raise ValueError(f"{team_name!r}: expected a club and team number, such as 'Castle 2'")

@@ -30,13 +30,13 @@ class BuildTest(unittest.TestCase):
         self.dir = Path(tmp.name)
         self.fixtures, self.games = [], []
 
-    def match(self, day, home, away, *boards, score="1-0", note=""):
+    def match(self, day, home, away, *boards, score="1-0", note="", event="Division 1"):
         """Each board is (number, home player, rating, result, away player)."""
         fid = len(self.fixtures)
-        self.fixtures.append(["Division 1", fid, 1, day, "19:30", home, score, away, "", "", note])
+        self.fixtures.append([event, fid, 1, day, "19:30", home, score, away, "", "", note])
         for board, player, rating, result, opponent in boards:
             code, other = (name if name != "Default" else "" for name in (player, opponent))
-            self.games.append(["Division 1", fid, day, home, away, board, "B",
+            self.games.append([event, fid, day, home, away, board, "B",
                                player, code, rating, "", result, opponent, other, "", ""])  # fmt: skip
 
     def build(self, club="castle"):
@@ -72,6 +72,14 @@ class BuildTest(unittest.TestCase):
         html = (self.dir / "tied-players-castle.html").read_text()
         self.assertEqual(html.count("barred\""), 3)
         self.assertIn("Rook &amp; Co", html)
+
+    def test_ignores_other_events(self):
+        self.match("2030-08-26", "Castle 1", "Abbey 1", (1, "Rook", "1800", "1-0", "X"), event="Cup")
+        self.match("2030-09-02", "Castle 1", "Abbey 1", (1, "Rook", "1800", "1-0", "X"))
+        self.match("2030-09-09", "Castle 1", "Abbey 1", (1, "Rook", "1800", "1-0", "X"))
+        self.match("2030-09-10", "Castle 2", "Abbey 2", (3, "Rook", "1800", "1-0", "X"))
+        _, rows = self.build()
+        self.assertEqual(rows, [["1", "Rook", "1800", "", "1,2", ""]])
 
     def test_warns_about_missing_results_only(self):
         self.match("2030-09-02", "Castle 1", "Abbey 1", score="")

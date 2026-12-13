@@ -18,7 +18,8 @@ the teams above it, and is then barred from every team below T. A lower team num
 means a higher team. Other eligibility rules (C1-C3, C5-C7) are not checked.
 
 Weeks run Monday to Sunday. Week 1 has the season's first match, and weeks without any
-league match, such as Christmas, are not numbered.
+league match, such as Christmas, are not numbered. Events not named "Division ...", such
+as a cup, are ignored.
 """
 
 import csv
@@ -48,6 +49,13 @@ p { max-width: 50rem; }
 def read(path):
     with path.open(newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
+
+
+def read_league(season_dir):
+    """Return the league's fixtures and games, and the names of other events, which are left out."""
+    fixtures, games = read(Path(season_dir) / "fixtures.tsv"), read(Path(season_dir) / "games.tsv")
+    others = sorted({f["event"] for f in fixtures if not f["event"].startswith("Division ")})
+    return [f for f in fixtures if f["event"] not in others], [g for g in games if g["event"] not in others], others
 
 
 def split_team(team):
@@ -167,7 +175,7 @@ def as_html(title, notes, club, teams, players):
 
 def build(season_dir, wanted, today=None):
     season_dir = Path(season_dir)
-    fixtures, games = read(season_dir / "fixtures.tsv"), read(season_dir / "games.tsv")
+    fixtures, games, _ = read_league(season_dir)
     club = pick_club(fixtures, wanted)
     weeks = {m: n for n, m in enumerate(sorted({monday(f["date"]) for f in fixtures}), 1)}
     ours = club_fixtures(fixtures, club)

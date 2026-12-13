@@ -38,7 +38,7 @@ from pathlib import Path
 
 import results_check
 import tied_players
-from tied_players import monday, read, split_team
+from tied_players import monday, read_league, split_team
 
 DAYS = 7
 RECIPIENTS = Path(__file__).resolve().parent.parent / "data" / "nca" / "report-recipients.txt"
@@ -180,9 +180,9 @@ def build(season_dir, previous=None, today=None, recipients=RECIPIENTS):
     today = today or date.today()
     to = read_recipients(Path(recipients))
     season_dir = Path(season_dir)
-    fixtures, games = read(season_dir / "fixtures.tsv"), read(season_dir / "games.tsv")
+    fixtures, games, others = read_league(season_dir)
     week, start = report_week(fixtures, today)
-    found, matches, others = results_check.find(season_dir, DAYS, previous, today)
+    found, matches, _ = results_check.find(season_dir, DAYS, previous, today)
 
     out = season_dir / "reports" / f"week-{week:02}-{today}"
     shutil.rmtree(out, ignore_errors=True)
@@ -192,7 +192,7 @@ def build(season_dir, previous=None, today=None, recipients=RECIPIENTS):
     if evidence:
         files.append(out / "evidence.html")
         files[0].write_text(evidence)
-    clubs = sorted({split_team(f[s])[0] for f in fixtures if f["event"] not in others for s in ("home", "away")})
+    clubs = sorted({split_team(f[s])[0] for f in fixtures for s in ("home", "away")})
     files.append(out / "tied-players.html")
     files[-1].write_text(tied_html(season_dir, clubs, today))
 
