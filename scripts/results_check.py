@@ -23,7 +23,7 @@ Not checked: team lists (B11, B14), consent (C8), and where a player lives (C5c)
 
 import argparse
 import sys
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -32,6 +32,8 @@ from tied_players import read, split_team, tied_to
 
 RESULT_DAYS = 3  # Rule B13
 REARRANGE_DAYS = 14  # Rule B15b
+# action: someone needs to do something now. fixture: its ID on the LMS, or "".
+Finding = namedtuple("Finding", "section text action fixture")
 POINTS = {"1": 1, "0": 0, "0.5": 0.5}
 
 
@@ -179,16 +181,21 @@ def check_players(games, since, previous):
 
 def check_fixtures(fixtures, today):
     out = []
+
+    def add(section, text, action):
+        out.append(Finding(section, text, action, f["fixture"]))
+
     for f in sorted(fixtures, key=lambda f: f["date"]):
         label = f"{f['date']} {f['event']}: {f['home']} v {f['away']}"
         age = (today - date.fromisoformat(f["date"])).days
         if f["note"] and not f["score"]:
             late = f", {age} days after the original date (B15b)" if age > REARRANGE_DAYS else ""
-            out.append(("postponed", f"{label}: {f['note']}, no new date{late}"))
+            add("postponed", f"{label}: {f['note']}, no new date{late}", bool(late))
         elif not f["score"] and age > 0:
-            out.append(("late", f"{label}: {f'{age} days ago' if age > RESULT_DAYS else 'still within 3 days'}"))
+            overdue = age > RESULT_DAYS
+            add("late", f"{label}: {f'{age} days ago' if overdue else 'still within 3 days'}", overdue)
         elif f["score"] and f["status"].startswith("O") and age > RESULT_DAYS:
-            out.append(("unlocked", f"{label}{'' if f['status'].endswith('V') else ': not verified by the opponents'}"))
+            add("unlocked", f"{label}{'' if f['status'].endswith('V') else ': not verified by the opponents'}", True)
     return out
 
 
@@ -203,11 +210,12 @@ SECTIONS = (
 )
 
 
-def build(season_dir, days=14, previous=None, today=None):
+def find(season_dir, days=14, previous=None, today=None):
+    """Return (findings, number of matches checked, events left out)."""
     today = today or date.today()
     season_dir = Path(season_dir)
     fixtures, games = read(season_dir / "fixtures.tsv"), read(season_dir / "games.tsv")
-    others = {f["event"] for f in fixtures if not f["event"].startswith("Division ")}
+    others = sorted({f["event"] for f in fixtures if not f["event"].startswith("Division ")})
     fixtures = [f for f in fixtures if f["event"] not in others]
     games = [g for g in games if g["event"] not in others]
 
@@ -215,18 +223,24 @@ def build(season_dir, days=14, previous=None, today=None):
     for g in games:
         by_match[g["fixture"]].append(g)
     found = check_fixtures(fixtures, today)
-    for f in sorted(fixtures, key=lambda f: f["date"]):
-        if f["score"]:
-            found += check_match(f, by_match[f["fixture"]], top)
+    played = [f for f in sorted(fixtures, key=lambda f: f["date"]) if f["score"]]
+    for f in played:
+        for section, text in check_match(f, by_match[f["fixture"]], top):
+            found.append(Finding(section, text, section in ("apply", "hand"), f["fixture"]))
     since = (today - timedelta(days=days)).isoformat()
-    found += check_players(games, since, read(Path(previous) / "games.tsv") if previous else None)
+    for section, text in check_players(games, since, read(Path(previous) / "games.tsv") if previous else None):
+        found.append(Finding(section, text, section == "hand", ""))
+    return found, len(played), others
 
-    downloaded = datetime.fromtimestamp((season_dir / "games.tsv").stat().st_mtime)
-    print(f"Results downloaded {downloaded:%Y-%m-%d %H:%M}. {sum(bool(f['score']) for f in fixtures)} matches checked.")
+
+def build(season_dir, days=14, previous=None, today=None):
+    found, matches, others = find(season_dir, days, previous, today)
+    downloaded = datetime.fromtimestamp((Path(season_dir) / "games.tsv").stat().st_mtime)
+    print(f"Results downloaded {downloaded:%Y-%m-%d %H:%M}. {matches} matches checked.")
     if others:
-        print(f"Not checked, as they have their own rules: {', '.join(sorted(others))}")
+        print(f"Not checked, as they have their own rules: {', '.join(others)}")
     for section, title in SECTIONS:
-        lines = [text for s, text in found if s == section]
+        lines = [f.text for f in found if f.section == section]
         print(f"\n{title}: {len(lines) or 'none'}")
         print("".join(f"- {line}\n" for line in lines), end="")
 

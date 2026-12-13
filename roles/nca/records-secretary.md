@@ -169,7 +169,8 @@ verify it.
 
 The `nca-results-check` skill in this repository does most of steps 1 and 2 from the LMS data,
 and works out the corrected scores. It can't see team lists, consent or LMC decisions, so
-confirm each finding yourself.
+confirm each finding yourself. The `nca-weekly-report` skill emails the same checks, and can
+run on a schedule.
 
 ### Step 1: find what's missing
 

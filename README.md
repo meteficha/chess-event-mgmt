@@ -24,6 +24,9 @@ skill's name, or just ask.
 - `/nca-results-check` checks the season's results for the Records Secretary: late results,
   penalties to apply with the corrected score, and new players. It needs an
   [LMS key](#secrets).
+- `/nca-weekly-report` **emails** the same checks, with evidence and every club's tied-player
+  table attached, to the addresses in `data/nca/report-recipients.txt` (one per line). Meant
+  for a schedule. It needs an [LMS key](#secrets) and the Gmail connector.
 
 ## Scripts
 
@@ -33,6 +36,7 @@ Python 3 (3.11 or later) standard library only; nothing to install.
   into `data/`. It needs an [LMS key](#secrets).
 - `scripts/tied_players.py` makes the rule C4 table for a club from those files.
 - `scripts/results_check.py` finds late results and rule breaches in those files.
+- `scripts/weekly_report.py` turns those checks into an email body and its attachments.
 - `scripts/board_order.py` suggests board orders for a match from those files.
 - `scripts/fixtures.py` builds, checks and reports a season's fixture list from a file that
   describes the clubs, divisions and requests (`fixtures_*.py` are its parts).
