@@ -36,6 +36,11 @@ Chess Association (NCA) League.
 - Credentials live in `secrets/` (git-ignored, listed in `README.md`). Never print,
   copy or commit them.
 
+## Licences
+
+- `roles/` is CC BY 4.0 (`roles/LICENSE`); everything else is MIT (`LICENSE`). Don't copy in
+  code or text that these don't allow, such as GPL code or passages from NCA documents.
+
 ## Skills
 
 - Skills live in `.claude/skills/<name>/SKILL.md`. Keep them short: put the logic in a

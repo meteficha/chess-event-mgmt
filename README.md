@@ -62,3 +62,24 @@ To get an LMS key, log in to the [LMS](https://lms.englishchess.org.uk) and open
 your user page. The number in its address is your user ID. Then create a key at
 `https://lms.englishchess.org.uk/lms/user/<user ID>/api-keys`. It is shown only
 once, and it is read-only: it cannot be used to change anything in the LMS.
+
+## Licence and disclaimer
+
+This is not an official publication of the Nottinghamshire Chess Association (NCA). The
+guides are drafts and the scripts can be wrong: the current
+[league rules](https://www.nottinghamshirechess.org/league-rules/) and the decisions of the
+League Management Committee always take precedence.
+
+- The guides in `roles/` are © 2026 Felipe Lessa, licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([full text](roles/LICENSE)).
+- Everything else is under the [MIT License](LICENSE).
+
+These licences don't cover the NCA's rules, handbook and other documents, or data from the
+LMS, which belong to their owners.
+
+If you adapt a guide, you can use this credit, with a link to the original:
+
+> Adapted from "[title of the guide]" by Felipe Lessa, licensed under
+> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified by [your name or club].
+
+A short summary of your changes is welcome, but not required.
