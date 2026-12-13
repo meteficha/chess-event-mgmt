@@ -37,7 +37,8 @@ Python 3 (3.11 or later) standard library only; nothing to install.
 - `scripts/fixtures.py` builds, checks and reports a season's fixture list from a file that
   describes the clubs, divisions and requests (`fixtures_*.py` are its parts).
 
-Run the tests with `python3 -m unittest discover tests`.
+Run the tests with `python3 -m unittest discover tests`. GitHub also runs them on every
+push to `main` and every pull request (`.github/workflows/tests.yml`).
 
 ## Data
 

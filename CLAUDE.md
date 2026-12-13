@@ -31,6 +31,8 @@ Chess Association (NCA) League.
   and rerun it when current data matters.
 - Scripts are for agents: keep them simple, standard library only, with concise
   output. Add light tests and run `python3 -m unittest discover tests` after changes.
+- GitHub runs the tests too (`.github/workflows/tests.yml`), without `data/` or
+  `secrets/`, so tests must never need either.
 - Credentials live in `secrets/` (git-ignored, listed in `README.md`). Never print,
   copy or commit them.
 
