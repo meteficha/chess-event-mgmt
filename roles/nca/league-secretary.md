@@ -123,6 +123,10 @@ Things the LMC usually weighs up:
 
 ### 3. Build the fixture list
 
+The `/nca-fixtures` skill in this repository does most of this section with you: it checks the
+requests, builds a list in about five minutes, checks it, and applies feedback while keeping
+the other dates. You still make the decisions.
+
 **Agree the priorities first.** No list satisfies every wish. Ask the LMC to rank
 the preferences below before you start, so that you aren't asked to swap one for
 another after each draft.
@@ -135,17 +139,21 @@ Must be met:
 - no team plays twice on one night
 - teams from the same club in the same division play each other first, and finish
   those matches by 31 January (Rule B4)
+- no team plays on consecutive nights
 - clubs' dates to avoid, Christmas and bank holidays
 
-Preferences to rank:
+Preferences to rank, in the order the skill uses unless the LMC prefers another:
 
-- no long run of away matches (three in a row is unpopular)
-- no more than three weeks in a row with a match
-- a similar number of matches before and after Christmas
-- an even spread, with no long gaps
-- a club's neighbouring teams on different nights
-- no team on consecutive nights
-- the last two weeks of the season kept free for postponed matches
+1. what clubs asked for "if possible"
+2. no three away matches in a row
+3. an even spread: no more than three weeks in a row with a match, and no long gaps
+4. a club's neighbouring teams on different nights
+5. a similar number of matches before and after Christmas
+6. no three home matches in a row
+7. the last two weeks of the season kept free for postponed matches
+
+**Look for requests that can't all be met** before you build anything. Count them: if one club
+may only play at home when another club does, it can't have more home matches than the other.
 
 **Draft, review, finalise:**
 

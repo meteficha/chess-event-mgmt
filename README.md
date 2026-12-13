@@ -18,19 +18,24 @@ skill's name, or just ask.
   club's teams under league rule C4. It needs an [LMS key](#secrets).
 - `/nca-board-order <team> <available players>` suggests a line-up and board order for the
   team's next match, with up to three alternatives. It needs an [LMS key](#secrets).
+- `/nca-fixtures <season>` builds the fixture list for a new season with the League Secretary:
+  collects the clubs' requests, finds the ones that can't be met, solves, checks, and applies
+  feedback with few changes. It takes about five minutes of computing per first draft.
 - `/nca-results-check` checks the season's results for the Records Secretary: late results,
   penalties to apply with the corrected score, and new players. It needs an
   [LMS key](#secrets).
 
 ## Scripts
 
-Python 3 standard library only; nothing to install.
+Python 3 (3.11 or later) standard library only; nothing to install.
 
 - `scripts/lms.py` downloads a season's fixtures, results and tables from the LMS
   into `data/`. It needs an [LMS key](#secrets).
 - `scripts/tied_players.py` makes the rule C4 table for a club from those files.
 - `scripts/results_check.py` finds late results and rule breaches in those files.
 - `scripts/board_order.py` suggests board orders for a match from those files.
+- `scripts/fixtures.py` builds, checks and reports a season's fixture list from a file that
+  describes the clubs, divisions and requests (`fixtures_*.py` are its parts).
 
 Run the tests with `python3 -m unittest discover tests`.
 

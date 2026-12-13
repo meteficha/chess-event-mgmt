@@ -41,7 +41,10 @@ Chess Association (NCA) League.
 - Recheck these whenever the league rules change: `nca-tied-players`
   (`scripts/tied_players.py`) implements rule C4; `nca-board-order`
   (`scripts/board_order.py`) implements rules B10, B11, C4, C6 and C7;
-  `nca-results-check` (`scripts/results_check.py`) implements rules B8, B13, B15b, C2 to C7, D2a and D3a.
+  `nca-results-check` (`scripts/results_check.py`) implements rules B8, B13, B15b, C2 to C7, D2a and D3a;
+  `nca-fixtures` (`scripts/fixtures.py`) implements rules B1 and B4.
+- `scripts/fixtures_check.py` decides whether a fixture list is good. Keep it independent of
+  `fixtures_solver.py`, with a deliberately broken list in the tests for every "must".
 
 ## Role guides
 
