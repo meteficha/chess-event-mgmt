@@ -2,19 +2,21 @@
 
 import contextlib
 import io
+import itertools
 import sys
 import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import fixtures
 import fixtures_check
 import fixtures_report
 import fixtures_setup
+import fixtures_solver
 from fixtures_setup import Match
-from fixtures_solver import solve
 
 BASE = """
 season = "2027-28"
@@ -52,6 +54,13 @@ max_matches = 2
 """
 
 
+def solve(setup, keep=None, only=None):
+    """Run one search for a fixed number of steps, so that the result doesn't depend on the computer's speed."""
+    with mock.patch.object(fixtures_solver, "time") as clock:
+        clock.monotonic.side_effect = itertools.count()  # One "second" each time it's read: every 200 steps
+        return fixtures_solver.solve(setup, 200 / 60, keep, only, searches=1)
+
+
 def rule(kind, must=True, **keys):
     lines = [f"{k} = {v}" for k, v in keys.items()]
     return "\n[[rules]]\n" + "\n".join([f'kind = "{kind}"', f"must = {str(must).lower()}", 'why = "test"', *lines])
@@ -62,7 +71,7 @@ class FixturesTest(unittest.TestCase):
     def setUpClass(cls):
         cls.folder = Path(cls.enterClassContext(tempfile.TemporaryDirectory()))
         cls.setup_ = cls.load(BASE)
-        cls.good = solve(cls.setup_, 0.03, searches=1)
+        cls.good = solve(cls.setup_)
 
     @classmethod
     def load(cls, text):
@@ -125,9 +134,11 @@ avoid = [{ dates = [2027-11-16], teams = [2], side = "home", why = "entry form" 
         self.assert_broken(self.move("Abbey 1", "Riverside 1", day - timedelta(days=1)), "on consecutive nights")
 
     def test_same_club_meets_first(self):
-        self.assert_broken(self.move("Castle 1", "Abbey 1", date(2027, 9, 14)), "doesn't play")
+        # Dates outside the season, so that no other match can be earlier or later.
+        early = self.move("Castle 1", "Abbey 1", date(2027, 9, 7))
+        self.assert_broken(early, "Castle 1 doesn't play Castle 2 first")
         later = [m for m in self.good if m[1:3] != ("Priory 1", "Priory 2") and m[1:3] != ("Priory 2", "Priory 1")]
-        late = Match("Division 2", "Priory 1", "Priory 2", date(2028, 1, 26))
+        late = Match("Division 2", "Priory 1", "Priory 2", date(2028, 5, 17))
         self.assert_broken([*later, late], "Priory 1 doesn't play Priory 2 first")
 
     def test_club_and_venue_limits(self):
@@ -172,7 +183,7 @@ avoid = [{ dates = [2027-11-16], teams = [2], side = "home", why = "entry form" 
                 found = fixtures_check.find_problems(self.load(BASE + rule(kind, False, **keys)), matches)
                 self.assertTrue(any(text in p.text and p.label == fixtures_check.REQUESTS for p in found))
                 # The solver has to agree that the rule matters, and satisfy it.
-                self.assertEqual(self.musts(solve(setup, 0.03, searches=1), setup), [])
+                self.assertEqual(self.musts(solve(setup), setup), [])
         together = [Match("", "Castle 1", "Castle 2", day)]
         setup = self.load(BASE + rule("apart", club='"Castle"', teams="[1, 2]", within='"week"'))
         self.assertNotIn("Castle 1 on", "\n".join(self.musts(together, setup)))
@@ -180,7 +191,7 @@ avoid = [{ dates = [2027-11-16], teams = [2], side = "home", why = "entry form" 
     def test_fixed_date(self):
         fixed = rule("fixed date", home='"Priory 1"', away='"Castle 3"', date="2027-11-10")
         setup = self.load(BASE + fixed)
-        matches = solve(setup, 0.03, searches=1)
+        matches = solve(setup)
         self.assertEqual(self.musts(matches, setup), [])
         self.assertIn(Match("Division 2", "Priory 1", "Castle 3", date(2027, 11, 10)), matches)
         moved = [m._replace(date=date(2027, 11, 17)) if m[1:3] == ("Priory 1", "Castle 3") else m for m in matches]
@@ -201,13 +212,13 @@ avoid = [{ dates = [2027-11-16], teams = [2], side = "home", why = "entry form" 
         )
 
     def test_keep_changes_nothing_without_a_reason(self):
-        self.assertEqual(fixtures_report.changes(self.good, solve(self.setup_, 0.03, self.good, searches=1)), [])
+        self.assertEqual(fixtures_report.changes(self.good, solve(self.setup_, self.good)), [])
 
     def test_keep_changes_little_and_only_where_allowed(self):
         day = self.day_of("Castle 1", "Abbey 1")
         avoid = f'avoid = [{{ dates = [{day}], why = "hall closed" }}]\n[clubs.Abbey]'
         setup = self.load(BASE.replace("[clubs.Abbey]", avoid))
-        again = solve(setup, 0.03, self.good, ["Division 1"], searches=1)
+        again = solve(setup, self.good, ["Division 1"])
         self.assertEqual([t for t in self.musts(again, setup) if "Castle 3" not in t], [])
         changes = fixtures_report.changes(self.good, again)
         self.assertLessEqual(len(changes), 4)
