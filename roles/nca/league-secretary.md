@@ -223,6 +223,16 @@ League Secretary (Rule B15b). If they can't agree in time, the League Secretary 
 choose the date and, if needed, the venue (SO 5d). Swapping home and away counts as a
 change too.
 
+**How strict to be.** The rules don't define a "compelling reason", so it is your
+judgement. Be lenient when both captains are happy to move the match: a game played
+later is better than a default. Being short of players is then a good enough reason,
+even at short notice.
+
+Be stricter when the opposing captain objects, when the same team keeps asking, or when
+a late-season move could affect promotion or relegation. Being lenient about the reason
+doesn't remove the other steps: the captains still need your permission, and must still
+agree a new date within 14 days of the original one.
+
 **What to do:**
 
 1. Check that the request has the match, the current date, the proposed date, the
