@@ -17,6 +17,8 @@ Rules can change every year, so check the current edition before relying on a ru
 here. Open questions are listed [at the end](#points-to-settle-with-the-lmc). Club names
 and matches in the examples are made up.
 
+Read this with the [advice for every role](../general.md).
+
 ## The role in brief
 
 The Records Secretary and League Secretary share the day-to-day running of the league,
@@ -282,18 +284,17 @@ agreed them.
 - **LMS comments don't send a notification, and they are public.** Ask captains to email you or
   the League Secretary instead, above all for disputes. Read the comments anyway when you check
   a result.
-- **Tell captains when you will be away**, and who can help. Agree the cover with the League
-  Secretary first.
+- **Agree cover with the League Secretary** before you tell captains that you will be away.
 - **Keep your own copy of the results.** If the LMS loses data, you can tell captains exactly
   which matches to enter again. `scripts/lms.py` in this repository downloads a season.
-- **Use the role's address**, `records@` at the NCA domain, so that requests stay with the role
-  when it changes hands.
+- **Use `records@`** at the NCA domain, so that requests stay with the role when it changes hands.
 
 ### Personal data
 
+These add to the [advice for every role](../general.md#personal-data).
+
 - Collect only what Rule C5 needs. Dates of birth are for juniors only.
 - Don't put dates of birth, home addresses or contact details in LMS comments, which are public.
-- Send details to the people who need them, not to a whole division.
 - A concern about a child or vulnerable adult goes to the NCA Safeguarding Officers, not the LMC.
   See the [League Secretary guide](league-secretary.md#safeguarding).
 

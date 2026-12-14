@@ -57,7 +57,8 @@ Chess Association (NCA) League.
 ## Role guides
 
 - `roles/nca/` holds NCA roles (`league-secretary.md`, `records-secretary.md`) and
-  `roles/club/` holds club roles (`team-captain.md`). Keep NCA requirements (with rule or
+  `roles/club/` holds club roles (`team-captain.md`). Advice shared by several roles goes in
+  `roles/general.md`; link to it instead of repeating it. Keep NCA requirements (with rule or
   standing order references) separate from advice.
   Use role titles and made-up clubs; never real people or identifiable incidents.
 - Recheck the guides' rule references whenever the league rules change.

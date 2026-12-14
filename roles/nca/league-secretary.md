@@ -17,6 +17,8 @@ Rules can change every year, so check the current edition before relying on a
 rule number here. Open questions are listed [at the end](#points-to-settle-with-the-lmc).
 Club names in the examples are made up.
 
+Read this with the [advice for every role](../general.md).
+
 ## The role in brief
 
 The League Secretary and Records Secretary share the day-to-day running of the
@@ -238,20 +240,23 @@ agree a new date within 14 days of the original one.
 1. Check that the request has the match, the current date, the proposed date, the
    reason, and the **agreement of both captains**. If something is missing, ask for it
    straight away.
-2. Check the new date:
-   - [ ] on or before 15 May
-   - [ ] by 31 January for two teams from the same club in one division (Rule B4)
-   - [ ] neither team has another match that night, or the night before or after
-   - [ ] the home venue has room
-   - [ ] it doesn't give anyone an unfair advantage late in the season
+2. Check the new date against the
+   [checklist for every role](../general.md#choosing-a-new-date-for-a-match). Check too that it
+   doesn't give anyone an unfair advantage late in the season.
 3. Reply to both captains and the Records Secretary. Say "approved", and ask the
    Records Secretary to update the LMS.
 4. Check that the LMS was updated.
 
 **If there is no new date yet**, you can approve the postponement, ask for the match to
-be marked as postponed, and note the day the 14 days run out. Chase before then. If the
-deadline passes, offer two or three dates that work, and say that you will choose one
-under SO 5d if the captains don't.
+be marked as postponed, and note the day the 14 days run out. Offer two to four dates that
+work when you approve the postponement. If the 14 days run out, ask the captains how they
+are getting on and whether you can help. Some matches just need a little longer. Choosing
+the date yourself (SO 5d) is a last resort.
+
+**If the match is only days away**, don't wait for every detail. Send both captains one
+message that approves the postponement *if the opposing captain agrees*, and gives the
+deadline for a new date. Say who needs to reply, and that the match goes ahead as planned
+until they agree. There is a [template](#postponement-if-the-opposing-captain-agrees) below.
 
 Most requests come from **venues being unavailable**: private parties, staff events,
 building work, or a club losing its premises. Player shortages and transport problems
@@ -386,17 +391,16 @@ don't handle it as a league dispute**.
 
 ## Working habits that help
 
-- **Use the role's email address**, `leaguesecretary@` at the NCA domain, not just your own.
-  It makes cover and handover easier.
-- **Reply quickly, even if only to say when you will decide.** Most frustration comes from
-  silence, not from the answer.
+These add to the [advice for every role](../general.md).
+
+- **Use `leaguesecretary@`** at the NCA domain, not just your own address.
 - **Set aside time in August.** The fixtures, the handbook and the corrections all land in
   the same few weeks.
 - **Arrange cover before you need it.** If you will be busy or away, name a person and tell
   the LMC, the Records Secretary and the captains exactly what they can decide.
-- **Don't approve your own team's requests.** Ask the LMC chair to do it.
-- **Protect personal data.** Use BCC for large mailings, share contact details only with the
-  people who need them, and never post them publicly.
+- **Don't approve your own team's requests.** Ask the LMC chair to do it. For another team in
+  your own club, approve a change only if the opposing captain agrees, and copy in the Records
+  Secretary. If there is any disagreement, ask the LMC chair to decide.
 
 ### Handing over
 
@@ -423,8 +427,16 @@ fixture changes, the disputes log, and an updated copy of this guide.
 ### Postponement with no new date
 
 > I approve postponing Riverside 2 v Castle 3. Under Rule B15, please agree a new date and
-> let me know by 15 February 2027. If you can't find one, tell me before then and I will
-> suggest some dates.
+> let me know by 15 February 2027. [Dates] could work, if the venue is free.
+
+### Postponement if the opposing captain agrees
+
+> Riverside 2 have asked to postpone Riverside 2 v Castle 3 on 1 February 2027, because
+> [reason]. I approve this if Castle 3 agree. [Castle 3 captain], please reply to us both as
+> soon as you can. Until then, the match goes ahead as planned.
+>
+> If you agree, please settle on a new date and let me know by 15 February 2027 (Rule B15b).
+> [Dates] could work, if the venue is free.
 
 ### Fixture changes since the last version
 

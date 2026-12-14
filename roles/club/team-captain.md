@@ -14,7 +14,8 @@ captain. Your club may give you other jobs, such as collecting match fees.
 - **Everything else** is advice.
 
 This is a summary, not a replacement for the rules, which can change every year.
-Open questions are listed [at the end](#points-to-settle).
+Open questions are listed [at the end](#points-to-settle). Read this with the
+[advice for every role](../general.md).
 
 ## Deadlines to remember
 
@@ -146,7 +147,8 @@ rule (Rule C7).
    (SO 5d).
 
 Don't treat the match as moved until the League Secretary approves it. It is quickest to
-agree the new date first and send everything in one message:
+agree the new date first, using this
+[checklist](../general.md#choosing-a-new-date-for-a-match), and send everything in one message:
 
 > **Division:** 4\
 > **Match:** Riverside 2 v Castle 3\
