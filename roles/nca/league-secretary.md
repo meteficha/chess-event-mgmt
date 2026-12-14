@@ -1,6 +1,6 @@
 # NCA League Secretary: what to do and how
 
-**First draft, December 2026.** This guide is for whoever holds the League
+This guide is for whoever holds the League
 Secretary role in the Nottinghamshire Chess Association (NCA) League, and for
 anyone covering it.
 

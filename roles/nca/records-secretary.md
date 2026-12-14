@@ -1,6 +1,6 @@
 # NCA Records Secretary: what to do and how
 
-**First draft, December 2026.** This guide is for whoever holds the Records Secretary
+This guide is for whoever holds the Records Secretary
 role in the Nottinghamshire Chess Association (NCA) League, and for anyone covering it.
 
 It combines two things, and tries to keep them apart:

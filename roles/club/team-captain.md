@@ -1,6 +1,6 @@
 # Team captain: what to do and how
 
-**First draft, December 2026.** This guide is for captains of club teams in the
+This guide is for captains of club teams in the
 Nottinghamshire Chess Association (NCA) League. It covers only what the NCA asks of a
 captain. Your club may give you other jobs, such as collecting match fees.
 
@@ -200,8 +200,8 @@ The rules don't say, or aren't clear, on these points:
    Does the second captain need to do anything if the first has already entered it?
 2. **Late results.** There is no stated penalty for missing the 3-day deadline.
 3. **Signed scorecards.** The handbook asks for them, but the league rules don't.
-4. **Interference.** Rule D4 doesn't define it. This draft uses the 2025-26 handbook's
+4. **Interference.** Rule D4 doesn't define it. This guide uses the 2025-26 handbook's
    wording, which should be checked against the 2026-27 explanation for captains.
 5. **Being tied to a higher team.** Rule C4 counts appearances on boards 1 and 2 "for any
-   team(s)". This draft takes that to mean teams higher than the one the player would be
+   team(s)". This guide takes that to mean teams higher than the one the player would be
    joining.

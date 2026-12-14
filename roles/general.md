@@ -1,6 +1,6 @@
 # Advice for every role
 
-**First draft, December 2026.** Read this with the guide for your own role:
+Read this with the guide for your own role:
 [League Secretary](nca/league-secretary.md), [Records Secretary](nca/records-secretary.md) or
 [team captain](club/team-captain.md).
 
