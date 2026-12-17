@@ -41,6 +41,8 @@ penalties**.
 | Collect entry fees and fines | Treasurer, in practice |
 | Call the AGM and Rules Revision Meeting | General Secretary |
 | Safeguarding concerns | Safeguarding Officers |
+| Book the venue, get in on match nights, have the equipment ready | Home club (Rule B7); the League Secretary doesn't deal with venues |
+| Keep the league told of its current contacts, especially when officers change | Each club (Rule B3) |
 
 The League Secretary is elected at the AGM and is automatically an LMC member.
 
@@ -273,8 +275,8 @@ match, date asked, status and 14-day deadline is enough.
 2. Give approval in principle quickly, so the club can contact its opponents.
 3. Approve each match once the opposing captain agrees.
 4. Send one final list to all affected captains and the Records Secretary.
-5. Have the handbook, the LMS and the website updated. Check access, parking and the
-   number of matches the new venue can hold.
+5. Have the handbook, the LMS and the website updated. Ask the club about access, parking
+   and the number of matches the new venue can hold.
 
 ### Late entries
 
