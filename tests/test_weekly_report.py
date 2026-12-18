@@ -107,6 +107,30 @@ class WeeklyReportTest(unittest.TestCase):
         self.assertIn(b"Castle 1 1.5-2.5 Abbey 1", evidence)
         self.assertNotIn(b"Castle 3", evidence)
 
+    def test_new_lines_and_the_weeks_matches(self):
+        self.match("31", "2030-09-03", "Castle 1", "Abbey 1", "", "OU")  # Missing
+        self.match("33", "2030-09-10", "Castle 3", "Abbey 3")  # Next week
+        _, first = self.report("2030-09-09")
+        self.assertNotIn("NEW", first)
+        self.assertIn("Matches this week: 1", first)
+
+        self.match("32", "2030-09-04", "Castle 2", "Abbey 2", "", "OU", "Postponed")
+        _, second = self.report("2030-09-10")
+        lines = second.splitlines()
+        self.assertIn("weren't in the report of 9 September", lines[0])
+        missing = next(line for line in lines if "Castle 1 v Abbey 1: 7 days ago" in line)
+        self.assertNotIn("NEW", missing)  # Only its count of days changed.
+        postponed = next(line for line in lines if "Castle 2 v Abbey 2: Postponed" in line)
+        self.assertTrue(postponed.startswith("<li><strong>NEW</strong> "))
+
+        matches = lines[lines.index("<h2>Matches this week: 2</h2>") + 2:][:2]
+        self.assertEqual(matches, [
+            '<li>Tue 3 Sep, Division 2: <a href="https://lms.englishchess.org.uk/lms/fixture/31">'
+            "Castle 1 v Abbey 1</a> (no result yet)</li>",
+            '<li>Wed 4 Sep, Division 2: <a href="https://lms.englishchess.org.uk/lms/fixture/32">'
+            "Castle 2 v Abbey 2</a> (postponed)</li>",
+        ])  # fmt: skip
+
 
 if __name__ == "__main__":
     unittest.main()

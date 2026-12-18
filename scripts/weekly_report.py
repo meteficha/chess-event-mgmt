@@ -22,6 +22,10 @@ Friday onwards. The findings come from results_check.py and cover the whole
 season; new players and rating changes cover the last 7 days. An action is one finding that
 someone must deal with now: a penalty to apply, a point to check by hand, a result over 3
 days late or ready to lock, or a match postponed over 14 days ago without a new date.
+
+A finding that wasn't under the same heading in the latest earlier report in
+SEASON_DIR/reports/ is marked NEW. A count of days doesn't make a line new. The report
+ends with every match of its week, with links to the LMS.
 """
 
 import argparse
@@ -29,11 +33,12 @@ import contextlib
 import hashlib
 import io
 import json
+import re
 import shutil
 import sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 import results_check
@@ -77,13 +82,44 @@ def subject(week, actions):
     return f"{needed}Notts League Report: week {week}"
 
 
-def sections(found, wanted, action):
+def line_key(title, text):
+    """What makes a line the same as one in an earlier report: a count of days may change."""
+    return title, re.sub(r"\d+ days", "N days", text)
+
+
+def previous_report(season_dir, today):
+    """Return (date, body.html) of the latest report made before today, or None."""
+    found = []
+    for body in (Path(season_dir) / "reports").glob("week-*-*/body.html"):
+        made = re.search(r"\d{4}-\d\d-\d\d$", body.parent.name)
+        if made and date.fromisoformat(made.group()) < today:
+            found.append((date.fromisoformat(made.group()), body))
+    return max(found, default=None)
+
+
+def report_lines(body):
+    """The line_key of every finding in a report's body.html."""
+    keys, title = set(), None
+    for line in body.splitlines():
+        if line.startswith("<h2>"):
+            title = None
+        elif m := re.match(r"<h3>(.*): \d+</h3>", line):
+            title = unescape(m.group(1))
+        elif line.startswith("<li>") and title:
+            text = unescape(re.sub(r"<[^>]+>", "", line)).removesuffix(" (match)").removeprefix("NEW ")
+            keys.add(line_key(title, text))
+    return keys
+
+
+def sections(found, wanted, action, seen=None):
     parts = []
     for section, title, hint in wanted:
         items = [f for f in found if f.section == section and (f.action == action)]
         if items:
             lines = "".join(
-                f"<li>{escape(f.text)}"
+                "<li>"
+                + ("<strong>NEW</strong> " if seen is not None and line_key(title, f.text) not in seen else "")
+                + escape(f.text)
                 + (f' (<a href="{MATCH_URL}{escape(f.fixture)}">match</a>)' if f.fixture else "")
                 + "</li>\n"
                 for f in items
@@ -92,20 +128,41 @@ def sections(found, wanted, action):
     return "".join(parts)
 
 
-def body_html(found, week, start, downloaded, matches, others, clubs, has_evidence):
+def week_matches(fixtures, start):
+    """The week's matches, with links to the LMS."""
+    end = start + timedelta(days=6)
+    week = sorted((f for f in fixtures if start <= date.fromisoformat(f["date"]) <= end),
+                  key=lambda f: (f["date"], f["event"], f["home"]))  # fmt: skip
+    day = lambda f: date.fromisoformat(f["date"])  # noqa: E731
+    lines = "".join(
+        f'<li>{day(f):%a} {day(f).day} {day(f):%b}, {escape(f["event"])}: '
+        f'<a href="{MATCH_URL}{escape(f["fixture"])}">{escape(f["home"])} {escape(f["score"] or "v")} {escape(f["away"])}</a>'
+        + (f" ({escape(f['note'].lower())})" if f["note"] else "" if f["score"] else " (no result yet)")
+        + "</li>\n"
+        for f in week
+    )
+    return f"<h2>Matches this week: {len(week)}</h2>\n" + (f"<ul>\n{lines}</ul>\n" if week else "")
+
+
+def body_html(found, week, start, downloaded, matches, others, clubs, has_evidence, fixtures=(), previous=None):
+    """previous is (date, set of line keys) of the last report, or None."""
     actions = sum(f.action for f in found)
     end = start + timedelta(days=6)
     attached = [f"the rule C4 table of tied players for each of the {clubs} clubs (tied-players.html)"]
     if has_evidence:
         attached.insert(0, "the match cards behind the findings (evidence.html)")
     left_out = f" Not checked: {escape(', '.join(others))}." if others else ""
+    seen = previous[1] if previous else None
+    compared = (f" Lines marked <strong>NEW</strong> weren't in the report of {previous[0].day} {previous[0]:%B}."
+                if previous else "")  # fmt: skip
     return (
         f"<p>Week {week}: {start.day} {start:%B} to {end.day} {end:%B %Y}. Results downloaded from the LMS on "
-        f"{downloaded.day} {downloaded:%B at %H:%M}; {matches} matches checked, covering the whole season.{left_out}</p>\n"
+        f"{downloaded.day} {downloaded:%B at %H:%M}; {matches} matches checked, covering the whole season.{left_out}{compared}</p>\n"
         f"<h2>{f'Actions needed: {actions}' if actions else 'No actions needed'}</h2>\n"
-        + sections(found, ACTIONS, True)
+        + sections(found, ACTIONS, True, seen)
         + "<h2>For information</h2>\n"
-        + (sections(found, INFORMATION, False) or "<p>Nothing else to report.</p>\n")
+        + (sections(found, INFORMATION, False, seen) or "<p>Nothing else to report.</p>\n")
+        + week_matches(fixtures, start)
         + f"<p>Attached: {escape(' and '.join(attached))}.</p>\n"
         "<p>This is an automatic check of the LMS data. It can't see team lists, players' consent, or decisions "
         "by the LMC, so please confirm a finding before acting on it.</p>\n"
@@ -183,6 +240,8 @@ def build(season_dir, previous=None, today=None, recipients=RECIPIENTS):
     fixtures, games, others = read_league(season_dir)
     week, start = report_week(fixtures, today)
     found, matches, _ = results_check.find(season_dir, DAYS, previous, today)
+    last = previous_report(season_dir, today)
+    last = (last[0], report_lines(last[1].read_text())) if last else None
 
     out = season_dir / "reports" / f"week-{week:02}-{today}"
     shutil.rmtree(out, ignore_errors=True)
@@ -198,7 +257,7 @@ def build(season_dir, previous=None, today=None, recipients=RECIPIENTS):
 
     downloaded = datetime.fromtimestamp((season_dir / "games.tsv").stat().st_mtime)
     body = out / "body.html"
-    body.write_text(body_html(found, week, start, downloaded, matches, others, len(clubs), bool(evidence)))
+    body.write_text(body_html(found, week, start, downloaded, matches, others, len(clubs), bool(evidence), fixtures, last))
     actions = sum(f.action for f in found)
     print(json.dumps(
         {"to": to, "subject": subject(week, actions), "body": str(body.resolve()), "attachments": [attachment(f) for f in files]},
