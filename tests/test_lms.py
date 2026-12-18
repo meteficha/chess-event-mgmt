@@ -65,7 +65,7 @@ class DownloadTest(unittest.TestCase):
             self.paths.append(path)
             return RESPONSES[path]
 
-        for name, value in {"OUT": self.out, "request": request, "read_token": lambda: "t"}.items():
+        for name, value in {"OUT": self.out, "request": request, "read_token": lambda token_file=None: "t"}.items():
             patch = mock.patch.object(lms, name, value)
             patch.start()
             self.addCleanup(patch.stop)
@@ -107,9 +107,27 @@ class DownloadTest(unittest.TestCase):
         self.assertEqual(tables.read_text(), "final tables")
         self.assertIn("tables.tsv: not updated", out.getvalue())
 
+    def test_other_data_folder(self):
+        other = self.out / "main-checkout-data" / "nca" / "lms"
+        with contextlib.redirect_stdout(io.StringIO()):
+            lms.download("2029/30", other)
+        self.assertTrue((other / "notts-league-2029-30/fixtures.tsv").exists())
+        self.assertFalse((self.out / "notts-league-2029-30").exists())
+
     def test_ambiguous_season_is_an_error(self):
         with self.assertRaisesRegex(lms.LmsError, "2 seasons match"):
             self.download("Notts")
+
+
+
+class ReadTokenTest(unittest.TestCase):
+    def test_reads_the_given_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            token_file = Path(tmp) / "lms-token"
+            with self.assertRaisesRegex(lms.LmsError, "no LMS API key in .*lms-token"):
+                lms.read_token(token_file)
+            token_file.write_text("lmsk_example\n")
+            self.assertEqual(lms.read_token(token_file), "lmsk_example")
 
 
 if __name__ == "__main__":

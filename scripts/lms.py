@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Download a season from the ECF LMS into data/nca/lms/<season>/ as TSV files.
 
-Usage: scripts/lms.py [SEASON]
+Usage: scripts/lms.py [SEASON] [--data DIR] [--secrets DIR]
 
 SEASON is a season ID or part of a season name; it must match exactly one
 season. Default: the active "Notts League" season. Nothing is written unless
 every request succeeds. The files' modification time is the download time.
+
+--data and --secrets name the data/ and secrets/ folders to use instead of the
+ones beside this script: from a git worktree, give the main checkout's. The key
+is read from secrets/lms-token, and files are written to data/nca/lms/<season>/.
 
   fixtures.tsv  One row per match. score is empty until there is a result. It
                 includes penalties, so it can differ from the sum of the games.
@@ -22,6 +26,7 @@ seasons, so they are missing for other
 seasons: there, an unplayed match's date may not be a real one.
 """
 
+import argparse
 import csv
 import json
 import re
@@ -73,7 +78,7 @@ def request(path, token=None, body=None):
         with urllib.request.urlopen(req, timeout=60) as response:
             return json.load(response)
     except urllib.error.HTTPError as e:
-        hint = f" (check {TOKEN_FILE})" if e.code == 401 else ""
+        hint = " (check the LMS key in secrets/lms-token)" if e.code == 401 else ""
         raise LmsError(f"{path}: HTTP {e.code}{hint}") from e
     except (OSError, ValueError) as e:
         raise LmsError(f"{path}: {e}") from e
@@ -86,10 +91,11 @@ def v1(kind, event_name):
     return block
 
 
-def read_token():
-    token = TOKEN_FILE.read_text().strip() if TOKEN_FILE.exists() else ""
+def read_token(token_file=None):
+    token_file = token_file or TOKEN_FILE
+    token = token_file.read_text().strip() if token_file.exists() else ""
     if not token:
-        raise LmsError(f"no LMS API key in {TOKEN_FILE}; see README.md")
+        raise LmsError(f"no LMS API key in {token_file}; see README.md")
     return token
 
 
@@ -170,8 +176,9 @@ def write_tsv(path, header, rows):
     print(f"{path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}: {len(rows)} rows")
 
 
-def download(wanted=None):
-    token = read_token()
+def download(wanted=None, out_dir=None, token_file=None):
+    """Download a season into out_dir (default data/nca/lms), with the key in token_file."""
+    token = read_token(token_file)
     season = pick_season(request(f"v2/org/{ORG}/seasons", token)["seasons"], wanted)
     active = season["status"] == "active"
     fixtures, games, tables, table_header = [], [], [], []
@@ -190,7 +197,7 @@ def download(wanted=None):
             tables += table_rows(name, block)
 
     print(f"{season['name']} ({season['status']})")
-    out = OUT / re.sub(r"[^a-z0-9]+", "-", season["name"].lower()).strip("-")
+    out = (out_dir or OUT) / re.sub(r"[^a-z0-9]+", "-", season["name"].lower()).strip("-")
     out.mkdir(parents=True, exist_ok=True)
     write_tsv(out / "fixtures.tsv", FIXTURE_COLUMNS, fixtures)
     write_tsv(out / "games.tsv", GAME_COLUMNS, games)
@@ -201,10 +208,19 @@ def download(wanted=None):
         print("tables.tsv: not updated, kept from an earlier download")
 
 
-if __name__ == "__main__":
-    if len(sys.argv) > 2 or sys.argv[1:] in (["-h"], ["--help"]):
-        sys.exit(__doc__)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("season", nargs="?")
+    parser.add_argument("--data", type=Path, help="the data/ folder to write to")
+    parser.add_argument("--secrets", type=Path, help="the secrets/ folder holding lms-token")
+    args = parser.parse_args()
+    out_dir = args.data / "nca" / "lms" if args.data else None
+    token_file = args.secrets / "lms-token" if args.secrets else None
     try:
-        download(*sys.argv[1:])
+        download(args.season, out_dir, token_file)
     except LmsError as e:
         sys.exit(f"error: {e}")
+
+
+if __name__ == "__main__":
+    main()

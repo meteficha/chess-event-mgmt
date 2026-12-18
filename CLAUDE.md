@@ -12,7 +12,8 @@ Chess Association (NCA) League.
 ## Data
 
 - Put all downloaded data, and anything derived from it, in `data/`. It is
-  git-ignored and must never be committed.
+  git-ignored and must never be committed. If it is missing or empty, run the
+  `nca-data-setup` skill before anything else.
 - This repo is pushed to GitHub. Don't copy contents of `data/` (e.g. player
   names or contact details) into code, docs, test fixtures or commit messages.
   Use made-up examples instead.
@@ -29,6 +30,11 @@ Chess Association (NCA) League.
 - `scripts/lms.py` downloads league fixtures, board results and tables as TSV; its
   docstring explains the output. Use it rather than calling the LMS APIs by hand,
   and rerun it when current data matters.
+- `scripts/contacts.py` (captains, club secretaries, venues) and `scripts/officers.py`
+  (NCA officers) make the other tables. Look people up there, or in the LMS, rather than
+  guessing from an email.
+- A git worktree has no `data/` or `secrets/`: they are in the main checkout. Ask before
+  writing there, then pass `lms.py` `--data` and `--secrets`, and the others `--out`.
 - Scripts are for agents: keep them simple, standard library only, with concise
   output. Add light tests and run `python3 -m unittest discover tests` after changes.
 - GitHub runs the tests too (`.github/workflows/tests.yml`), without `data/` or

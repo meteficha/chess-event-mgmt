@@ -15,6 +15,11 @@ Nottinghamshire Chess Association (NCA) League.
 Open this repository in [Claude Code](https://claude.com/claude-code) and type the
 skill's name, or just ask.
 
+- `/nca-data-setup` sets up `data/` in a fresh clone, or refreshes it: LMS results, NCA
+  website documents and officers, every club's secretary, venue and team captains (from the
+  latest handbook plus later changes found in email), and, if you want it, an archive of
+  your league emails. It needs an [LMS key](#secrets) and an
+  [email connector](#email).
 - `/nca-tied-players <club>` makes a table of which players may play for which of the
   club's teams under league rule C4. It needs an [LMS key](#secrets).
 - `/nca-board-order <team> <available players>` suggests a line-up and board order for the
@@ -27,14 +32,19 @@ skill's name, or just ask.
   [LMS key](#secrets).
 - `/nca-weekly-report` **emails** the same checks, with evidence and every club's tied-player
   table attached, to the addresses in `data/nca/report-recipients.txt` (one per line). Meant
-  for a schedule. It needs an [LMS key](#secrets) and the Gmail connector.
+  for a schedule. It needs an [LMS key](#secrets) and an [email connector](#email) that can
+  send mail.
 
 ## Scripts
 
 Python 3 (3.11 or later) standard library only; nothing to install.
 
 - `scripts/lms.py` downloads a season's fixtures, results and tables from the LMS
-  into `data/`. It needs an [LMS key](#secrets).
+  into `data/`. It needs an [LMS key](#secrets). In a git worktree, which has no `data/` or
+  `secrets/` of its own, give the main checkout's with `--data` and `--secrets`.
+- `scripts/contacts.py` makes tables of club secretaries, team captains and venues from
+  the league handbook, plus a list of later changes.
+- `scripts/officers.py` downloads the NCA officers and committee members from the website.
 - `scripts/tied_players.py` makes the rule C4 table for a club from those files.
 - `scripts/results_check.py` finds late results and rule breaches in those files.
 - `scripts/weekly_report.py` turns those checks into an email body and its attachments.
@@ -48,7 +58,13 @@ push to `main` and every pull request (`.github/workflows/tests.yml`).
 ## Data
 
 Downloaded and analysed data lives in `data/`, which is git-ignored and must
-not be committed. It won't exist in a fresh clone; create it with `mkdir data`.
+not be committed. It won't exist in a fresh clone: run `/nca-data-setup` to create it.
+
+## Email
+
+Some skills read or send your league email through an email connector in Claude. Connect
+the account that receives your league mail. The skills' instructions use Gmail's tools and
+search syntax as the example; with another email connector, Claude uses its equivalents.
 
 ## Secrets
 
