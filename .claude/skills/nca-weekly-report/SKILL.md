@@ -42,9 +42,10 @@ email connector is available, stop and say so.
    - `to`: exactly the printed recipients. No `cc` or `bcc`, whatever the findings say.
    - `subject`: exactly as printed.
    - `htmlBody`: the whole body file, unchanged except for step 4. Keep the AI disclaimer.
-   - `attachments`: every entry exactly as printed. The `sha256:...` text is a reference that the
-     app replaces with the file; don't turn it into base64. If the connector can't take
-     that form, attach the files at the printed paths in whatever way it can.
+   - `attachments`: every entry exactly as printed first. Some apps replace the `sha256:...`
+     text with the file. If the connector refuses it, read each file at the printed path and
+     pass it in the form the connector's description asks for (Gmail: base64 content, file
+     name and MIME type). That is not a failure: don't stop or send without attachments.
 6. **Check the draft**: recipients, subject, number of actions, the disclaimer at the end,
    and every attachment (Gmail: `get_draft`, which doesn't show attachments, then
    `list_drafts` with `filename:<name>` for each one; the new draft's ID must be in the
