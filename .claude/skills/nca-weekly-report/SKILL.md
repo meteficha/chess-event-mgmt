@@ -43,11 +43,15 @@ email connector is available, stop and say so.
    - `subject`: exactly as printed.
    - `htmlBody`: the whole body file, unchanged except for step 4. Keep the AI disclaimer.
    - `attachments`: every entry exactly as printed first. Some apps replace the `sha256:...`
-     text with the file. If the connector refuses it, read each file at the printed path and
-     pass it in the form the connector's description asks for (Gmail: base64 content, file
-     name and MIME type). That is not a failure: don't stop or send without attachments.
+     text with the file, but only for files in the session's own folders. If the connector
+     refuses it, copy the files to your scratchpad and retry with references to the copies
+     (same hashes). If that is refused too, read each file and pass it in the form the
+     connector's description asks for (Gmail: base64 content, file name and MIME type).
+     Neither is a failure: don't stop or send without attachments. Delete any copies after
+     sending: they hold players' details.
 6. **Check the draft**: recipients, subject, number of actions, the disclaimer at the end,
-   and every attachment (Gmail: `get_draft`, which doesn't show attachments, then
+   and every attachment (Gmail: `get_draft` with `messageFormat: PLAIN_TEXT`, since
+   `MINIMAL` can leave out the subject, and neither shows attachments; then
    `list_drafts` with `filename:<name>` for each one; the new draft's ID must be in the
    results).
 7. **Send that draft** (Gmail: `send_message`, giving only its `draftId`). Send once: if the
