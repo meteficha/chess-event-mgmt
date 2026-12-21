@@ -14,7 +14,8 @@ For each match the script works out the score under rule D3a and compares it wit
   CHECK BY HAND        the data can't settle it, or the score doesn't fit the rules
 It can't know about penalties the LMC has cancelled: those appear as still to apply.
 
-Checked: B8 and D2a (half the boards filled), B13 (results within 3 days), B15b (postponed
+Checked: B8 and D2a (half the players named: one named but lost by default was there, e.g. a
+venue problem stopped play), B13 (results within 3 days), B15b (postponed
 over 14 days ago), C2, C3, C4, C5 (missing rating), C6 and C7 (150 points), D3a (a default
 above the bottom board that the team filled; empty bottom boards bring no penalty).
 Several breaches in a match each cost half a point; the rules don't say whether they should.
@@ -119,14 +120,14 @@ def check_match(fixture, games, top):
     out, reasons, loses = [], [], {}
     raw = {s: sum(b["points"] for b in sides[s]) for s in sides}
     for s, boards in sides.items():
-        filled = sum(b["filled"] for b in boards)
+        named = sum(bool(b["name"]) for b in boards)
         for b in boards:
             if b["name"] and not b["rating"]:
                 out.append(("hand", f"{label}: {b['name']} ({fixture[s]}) has no rating (C5)"))
             if b["name"] and not b["code"]:
                 out.append(("hand", f"{label}: {b['name']} ({fixture[s]}) has no ECF code, so can't be rated (B16)"))
-        if filled * 2 < expected:
-            out.append(("hand", f"{label}: {fixture[s]} filled {filled} of {expected} boards, so defaulted the match (B8). "  # fmt: skip
+        if named * 2 < expected:
+            out.append(("hand", f"{label}: {fixture[s]} named {named} of {expected} players, so defaulted the match (B8). "  # fmt: skip
                                 "Check the loss of 2 match points and £20 fine (D2a), and the written explanation"))  # fmt: skip
             continue
         found, doubts = breaches(fixture, boards, fixture[s], top)

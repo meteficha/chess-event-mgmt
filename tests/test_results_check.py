@@ -97,7 +97,14 @@ class ResultsCheckTest(unittest.TestCase):
     def test_match_default(self):
         self.defaults("1-3", "1-0", "0-1 def", "0-1 def", "0-1 def")
         found = self.check()
-        self.assertIn("Castle 1 filled 1 of 4 boards", found["CHECK BY HAND"][0])
+        self.assertIn("Castle 1 named 1 of 4 players", found["CHECK BY HAND"][0])
+        self.assertEqual(found["PENALTIES TO APPLY"], [])
+
+    def test_named_players_who_lost_by_default_were_fielded(self):
+        boards = [(f"H{n}", 1500, "0-1 def", f"A{n}", 1500) for n in range(3)]
+        self.match("2030-10-01", "Castle 1", "Abbey 1", "0-4", *boards, ("Default", "", "0-1 def", "A3", 1500))
+        found = self.check()
+        self.assertFalse([line for line in found["CHECK BY HAND"] if "B8" in line])
         self.assertEqual(found["PENALTIES TO APPLY"], [])
 
     def test_unexplained_score(self):
